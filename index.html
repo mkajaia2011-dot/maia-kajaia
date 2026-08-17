@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ქიმიის ინტერაქტიული პლატფორმა | ნივთიერებები, თვისებები და გარდაქმნები</title>
+  <meta name="description" content="ქიმიის შესწავლის ინტერაქტიული პლატფორმა: ნივთიერებათა თვისებები, აგრეგატული მდგომარეობები, ფიზიკური და ქიმიური გარდაქმნები, რეაქციის თანმხლები მოვლენები და ვირტუალური ლაბორატორია.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-group">
+        <div class="logo-icon">⚗️</div>
+        <div>
+          <h1 class="logo-title">ქიმიის ინტერაქტიული ლაბორატორია</h1>
+          <p class="logo-subtitle">ნივთიერებები, თვისებები და გარდაქმნები</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-btn active" data-tab="tab-matter" role="tab">
+          <span>🔬</span> ნივთიერება & აგებულება
+        </button>
+        <button class="nav-btn" data-tab="tab-properties" role="tab">
+          <span>💎</span> თვისებები & კატალოგი
+        </button>
+        <button class="nav-btn" data-tab="tab-transformations" role="tab">
+          <span>🔄</span> გარდაქმნები
+        </button>
+        <button class="nav-btn" data-tab="tab-phenomena" role="tab">
+          <span>✨</span> თანმხლები მოვლენები
+        </button>
+        <button class="nav-btn" data-tab="tab-lab" role="tab">
+          <span>🧪</span> ვირტუალური ლაბორატორია
+        </button>
+        <button class="nav-btn" data-tab="tab-quiz" role="tab">
+          <span>🎯</span> ტესტირება
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Areas -->
+  <main class="main-content">
+
+    <!-- =========================================================================
+         TAB 1: ნივთიერება და აგრეგატული მდგომარეობა
+         ========================================================================= -->
+    <section id="tab-matter" class="tab-pane active">
+      <div class="section-header">
+        <h1><span>🔬</span> ნივთიერება და აგრეგატული მდგომარეობები</h1>
+        <p>ნივთიერება არის მატერიის ფორმა, რომლისგანაც შედგება ფიზიკური სხეულები. ქვემოთ მოცემულია წყლის (H₂O) მოლეკულების ინტერაქტიული სიმულატორი, სადაც ტემპერატურის ცვლილებით თვალსაჩინოდ ჩანს ფაზური გადასვლები.</p>
+      </div>
+
+      <div class="simulator-layout">
+        <!-- Canvas Visualizer -->
+        <div class="canvas-card">
+          <div class="canvas-header">
+            <div class="canvas-title">💧 წყლის (H₂O) მოლეკულური სიმულაცია</div>
+            <div id="current-state-badge" class="badge badge-liquid">💧 თხევადი (წყალი)</div>
+          </div>
+          <canvas id="matter-canvas"></canvas>
+        </div>
+
+        <!-- Controls -->
+        <div class="sim-controls-card">
+          <div class="control-group">
+            <label>ტემპერატურა (°C)</label>
+            <div id="current-temp-val" class="temp-readout">25 <span class="unit">°C</span></div>
+            <div class="slider-container">
+              <input type="range" id="temp-slider" min="-30" max="130" value="25" step="1">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>სწრაფი გადართვა</label>
+            <div class="preset-buttons-grid">
+              <button class="btn-preset temp-preset-btn" data-temp="-15">❄️ ყინული (-15°C)</button>
+              <button class="btn-preset temp-preset-btn" data-temp="25">💧 ოთახის (25°C)</button>
+              <button class="btn-preset temp-preset-btn" data-temp="80">☕ ცხელი (80°C)</button>
+              <button class="btn-preset temp-preset-btn" data-temp="115">💨 ორთქლი (115°C)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>მოლეკულების კინეტიკური ენერგია</label>
+            <div class="energy-meter">
+              <div id="kinetic-energy-bar" class="energy-bar-fill"></div>
+            </div>
+          </div>
+
+          <div id="state-description" class="state-desc-box">
+            <strong>თხევადი მდგომარეობა:</strong> მოლეკულები თავისუფლად სრიალებენ და გადაადგილდებიან ერთმანეთის მიმართ. სითხე ინარჩუნებს მოცულობას, მაგრამ იღებს ჭურჭლის ფორმას.
+          </div>
+        </div>
+      </div>
+
+      <!-- Theory Under Simulator -->
+      <div class="theory-grid">
+        <div class="theory-card">
+          <h3><span>🧊</span> მყარი მდგომარეობა (ყინული)</h3>
+          <p>T &lt; 0°C-ზე წყლის მოლეკულები ქმნიან მდგრად კრისტალურ მესერს წყალბადური ბმების მეშვეობით. ნაწილაკები მხოლოდ ირხევიან ფიქსირებულ პოზიციებზე. ინარჩუნებს როგორც ფორმას, ასევე მოცულობას.</p>
+        </div>
+        <div class="theory-card">
+          <h3><span>💧</span> თხევადი მდგომარეობა (წყალი)</h3>
+          <p>0°C - 100°C შუალედში კრისტალური მესერი ირღვევა. მოლეკულები მჭიდროდ არიან ერთმანეთთან, თუმცა მოძრაობენ თავისუფლად. ინარჩუნებს მოცულობას, მაგრამ იღებს ჭურჭლის ფორმას.</p>
+        </div>
+        <div class="theory-card">
+          <h3><span>💨</span> აირადი მდგომარეობა (ორთქლი)</h3>
+          <p>T &ge; 100°C-ზე მოლეკულების კინეტიკური ენერგია სძლევს მიზიდვის ძალებს. მოლეკულები მაღალი სიჩქარით ქაოტურად მოძრაობენ და იკავებენ მთელ ხელმისაწვდომ მოცულობას.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 2: ნივთიერების თვისებები და კატალოგი
+         ========================================================================= -->
+    <section id="tab-properties" class="tab-pane">
+      <div class="section-header">
+        <h1><span>💎</span> ნივთიერების თვისებები & კატალოგი</h1>
+        <p>ყველა ნივთიერებას ახასიათებს თავისი უნიკალური ფიზიკური (ფერი, სუნი, გემო, დნობა/დუღილი, ხსნადობა) და ქიმიური (ურთიერთქმედების უნარი) თვისებები.</p>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="filter-group">
+          <button class="filter-tag active" data-filter="all">ყველა ნივთიერება</button>
+          <button class="filter-tag" data-filter="simple">მარტივი ნივთიერებები</button>
+          <button class="filter-tag" data-filter="compound">რთული ნივთიერებები</button>
+          <button class="filter-tag" data-filter="organic">ორგანული ნაერთები</button>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="substance-search" placeholder="🔍 მოძებნეთ ნივთიერება (მაგ. წყალი, მარილი)...">
+        </div>
+      </div>
+
+      <div id="substances-grid" class="substances-grid">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 3: გარდაქმნები (ფიზიკური vs ქიმიური)
+         ========================================================================= -->
+    <section id="tab-transformations" class="tab-pane">
+      <div class="section-header">
+        <h1><span>🔄</span> გარდაქმნები: ფიზიკური vs ქიმიური მოვლენები</h1>
+        <p>ბუნებაში მიმდინარე ყველა პროცესი იყოფა ორ დიდ კატეგორიად: მოვლენები, რომელთა დროსაც ნივთიერების შედგენილობა უცვლელია (ფიზიკური), და მოვლენები, როდესაც ერთი ნივთიერება გარდაიქმნება მეორედ (ქიმიური).</p>
+      </div>
+
+      <div class="comparison-grid">
+        <!-- Physical Changes -->
+        <div class="comparison-card physical">
+          <h2 class="comparison-title"><span>🧊</span> ფიზიკური მოვლენები</h2>
+          <p class="comparison-def">მოვლენები, რომელთა დროსაც <strong>არ წარმოიქმნება ახალი ნივთიერება</strong>. იცვლება მხოლოდ სხეულის ფორმა, ზომა ან აგრეგატული მდგომარეობა.</p>
+          
+          <ul class="comparison-features">
+            <li>✔️ მოლეკულური შედგენილობა რჩება უცვლელი</li>
+            <li>✔️ პროცესები უმეტესად მარტივად შექცევადია</li>
+            <li>✔️ იცვლება მხოლოდ ნაწილაკებს შორის მანძილი და მათი მოძრაობის სიჩქარე</li>
+          </ul>
+
+          <div class="comparison-examples-box">
+            <h4>მაგალითები:</h4>
+            <div class="examples-tags">
+              <span class="example-pill">💧 წყლის აორთქლება და დუღილი</span>
+              <span class="example-pill">❄️ წყლის გაყინვა ყინულად</span>
+              <span class="example-pill">🧂 მარილის გახსნა წყალში</span>
+              <span class="example-pill">🕯️ პარაფინის/ცვილის დნობა</span>
+              <span class="example-pill">🪓 ხის დაპობა ან შუშის გატეხვა</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chemical Changes -->
+        <div class="comparison-card chemical">
+          <h2 class="comparison-title"><span>⚗️</span> ქიმიური მოვლენები (რეაქციები)</h2>
+          <p class="comparison-def">მოვლენები, რომელთა დროსაც საწყისი ნივთიერებებისგან (რეაგენტებისგან) <strong>წარმოიქმნება სრულიად ახალი თვისებების მქონე ნივთიერებები</strong>.</p>
+          
+          <ul class="comparison-features">
+            <li>✔️ ირღვევა ძველი ქიმიური ბმები და წარმოიქმნება ახალი</li>
+            <li>✔️ თან ახლავს ენერგიის გამოყოფა/შთანთქმა ან სხვა ნიშნები</li>
+            <li>✔️ ჩვეულებრივ პირობებში შეუქცევადია ან მოითხოვს ქიმიურ ჩარევას</li>
+          </ul>
+
+          <div class="comparison-examples-box">
+            <h4>მაგალითები:</h4>
+            <div class="examples-tags">
+              <span class="example-pill">⚙️ რკინის დაჟანგვა (კოროზია)</span>
+              <span class="example-pill">🔥 შეშის, გაზის ან სანთლის წვა</span>
+              <span class="example-pill">🫧 სოდისა და ძმრის რეაქცია (CO₂↑)</span>
+              <span class="example-pill">🍬 შაქრის ნახშირად გადაქცევა</span>
+              <span class="example-pill">🥛 რძის დამჟავება</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Focus on Water Transformations -->
+      <div class="water-focus-section">
+        <div class="water-focus-header">
+          <span style="font-size: 1.8rem;">💧</span>
+          <div>
+            <h3>წყლის ფაზური გარდაქმნები (ფიზიკური ციკლი)</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">წყალი საუკეთესო მაგალითია იმისა, თუ როგორ იცვლის ნივთიერება ფორმას, მაგრამ ინარჩუნებს თავის ქიმიურ ბუნებას (H₂O):</p>
+          </div>
+        </div>
+
+        <div class="water-cycle-diagram">
+          <div class="phase-step">
+            <div class="phase-step-icon">❄️ ➔ 💧</div>
+            <h4>დნობა (Melting)</h4>
+            <p>0°C-ზე ყინული შთანთქავს სითბოს და იქცევა თხევად წყლად.</p>
+          </div>
+          <div class="phase-step">
+            <div class="phase-step-icon">💧 ➔ 💨</div>
+            <h4>აორთქლება & დუღილი</h4>
+            <p>100°C-ზე სითხე მთელ მოცულობაში დუღს და გადადის ორთქლში.</p>
+          </div>
+          <div class="phase-step">
+            <div class="phase-step-icon">💨 ➔ 💧</div>
+            <h4>კონდენსაცია</h4>
+            <p>გაციებისას ორთქლი კვლავ გარდაიქმნება წყლის წვეთებად.</p>
+          </div>
+          <div class="phase-step">
+            <div class="phase-step-icon">💧 ➔ ❄️</div>
+            <h4>გაყინვა / გამყარება</h4>
+            <p>0°C-ზე წყალი გამოყოფს სითბოს და კრისტალიზდება ყინულად.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 4: გარდაქმნების თანმხლები 5 მთავარი მოვლენა
+         ========================================================================= -->
+    <section id="tab-phenomena" class="tab-pane">
+      <div class="section-header">
+        <h1><span>✨</span> ქიმიური გარდაქმნის თანმხლები 5 მთავარი მოვლენა</h1>
+        <p>როგორ ამოვიცნოთ, რომ ნამდვილად მიმდინარეობს ქიმიური რეაქცია? არსებობს 5 უმთავრესი გარეგანი ნიშანი, რომლებიც თან სდევს ახალი ნივთიერების წარმოქმნას:</p>
+      </div>
+
+      <div id="phenomena-cards-container" class="phenomena-grid">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 5: ვირტუალური ლაბორატორია
+         ========================================================================= -->
+    <section id="tab-lab" class="tab-pane">
+      <div class="section-header">
+        <h1><span>🧪</span> ვირტუალური ინტერაქტიული ლაბორატორია</h1>
+        <p>აირჩიეთ ნივთიერებები და ჩაატარეთ ექსპერიმენტები. დააკვირდით რეაქციებს, ფერის ცვლილებას, აირის გამოყოფასა და ფიზიკურ-ქიმიურ გარდაქმნებს რეალურ დროში!</p>
+      </div>
+
+      <div class="lab-layout">
+        <!-- Left Panel: Reactants & Actions -->
+        <div class="lab-sidebar">
+          <div>
+            <div class="lab-section-title">1. აირჩიეთ ნივთიერებები (1 ან 2)</div>
+            <div class="lab-items-grid">
+              <button class="lab-item-btn" data-id="water" onclick="handleLabSelect(this, 'water', 'substance')">
+                <span class="item-icon">💧</span>
+                <span>წყალი (H₂O)</span>
+              </button>
+              <button class="lab-item-btn" data-id="baking_soda" onclick="handleLabSelect(this, 'baking_soda', 'substance')">
+                <span class="item-icon">🥄</span>
+                <span>სოდა (NaHCO₃)</span>
+              </button>
+              <button class="lab-item-btn" data-id="vinegar" onclick="handleLabSelect(this, 'vinegar', 'substance')">
+                <span class="item-icon">🍶</span>
+                <span>ძმარი</span>
+              </button>
+              <button class="lab-item-btn" data-id="salt" onclick="handleLabSelect(this, 'salt', 'substance')">
+                <span class="item-icon">🧂</span>
+                <span>მარილი (NaCl)</span>
+              </button>
+              <button class="lab-item-btn" data-id="sugar" onclick="handleLabSelect(this, 'sugar', 'substance')">
+                <span class="item-icon">🍬</span>
+                <span>შაქარი</span>
+              </button>
+              <button class="lab-item-btn" data-id="iron" onclick="handleLabSelect(this, 'iron', 'substance')">
+                <span class="item-icon">⚙️</span>
+                <span>რკინა (Fe)</span>
+              </button>
+              <button class="lab-item-btn" data-id="co2" onclick="handleLabSelect(this, 'co2', 'substance')">
+                <span class="item-icon">🌫️</span>
+                <span>CO₂ (აირი)</span>
+              </button>
+              <button class="lab-item-btn" data-id="oxygen" onclick="handleLabSelect(this, 'oxygen', 'substance')">
+                <span class="item-icon">💨</span>
+                <span>O₂ (ჟანგბადი)</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="lab-section-title">2. მოქმედება / პირობა</div>
+            <div class="lab-actions-grid">
+              <button class="lab-item-btn" data-id="action_heat" onclick="handleLabSelect(this, 'action_heat', 'action')">
+                <span class="item-icon">🔥</span>
+                <span>გაცხელება</span>
+              </button>
+              <button class="lab-item-btn" data-id="action_cool" onclick="handleLabSelect(this, 'action_cool', 'action')">
+                <span class="item-icon">❄️</span>
+                <span>გაციება</span>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn-lab-clear" onclick="handleLabClear()">
+            🗑️ ლაბორატორიის გასუფთავება
+          </button>
+        </div>
+
+        <!-- Right Panel: Visual Flask & Reaction Output -->
+        <div class="lab-stage-card">
+          <div class="flask-container">
+            <canvas id="lab-canvas"></canvas>
+          </div>
+
+          <div class="lab-result-area">
+            <div id="lab-empty-prompt" class="hint-text">
+              👈 აირჩიეთ ნივთიერებები მარცხენა პანელიდან (მაგ. <strong>სოდა + ძმარი</strong>, ან <strong>წყალი + გაცხელება</strong>).
+            </div>
+            <div id="lab-reaction-result" style="display: none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 6: ქვიზი და ცოდნის შემოწმება
+         ========================================================================= -->
+    <section id="tab-quiz" class="tab-pane">
+      <div class="section-header" style="text-align: center;">
+        <h1 style="justify-content: center;"><span>🎯</span> ცოდნის განმამტკიცებელი ქვიზი</h1>
+        <p style="margin: 0 auto;">შეამოწმეთ თქვენი ცოდნა ნივთიერებების, მათი თვისებების, ფიზიკური და ქიმიური გარდაქმნებისა და თანმხლები მოვლენების შესახებ.</p>
+      </div>
+
+      <div class="quiz-wrapper">
+        <div id="quiz-card-wrapper" class="quiz-card">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>ქიმიის ინტერაქტიული საგანმანათლებლო პლატფორმა &copy; 2026 | შექმნილია სიღრმისეული და თვალსაჩინო სწავლებისთვის</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/substances-data.js"></script>
+  <script src="js/particle-sim.js"></script>
+  <script src="js/lab-simulator.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
